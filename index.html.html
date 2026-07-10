@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Top 200 Drugs Flip Cards — Pharmacy Tech Study Deck</title>
+<meta name="description" content="Free Top 200 drugs flip cards for pharmacy technicians: brand names, generics, and drug classes. Study for the PTCB / ExCPT exam." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #EDF2EF;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #152825;
+    padding: 0 16px 48px;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+
+  header { padding: 34px 4px 18px; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #16544D; text-transform: uppercase; }
+  h1 { font-family: 'Fraunces', serif; font-weight: 700; font-size: clamp(26px, 5vw, 38px); margin: 4px 0 0; color: #123B36; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+  .chip {
+    border: 1.5px solid #16544D; background: transparent; color: #16544D;
+    border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: 'Inter', sans-serif;
+  }
+  .chip.on { background: #16544D; color: #F4F8F6; }
+  .chip:disabled { opacity: 0.45; cursor: not-allowed; }
+  .chip:focus-visible { outline: 3px solid #C97F1B; outline-offset: 2px; }
+  #groupSelect {
+    margin-left: auto; border: 1.5px solid #16544D; border-radius: 999px;
+    padding: 8px 14px; font-size: 13px; font-weight: 600; color: #16544D;
+    background: #F7FAF8; cursor: pointer; font-family: 'Inter', sans-serif;
+  }
+
+  .progress-row { display: flex; justify-content: space-between; font-size: 13px; font-family: 'IBM Plex Mono', monospace; color: #3E5A54; margin-bottom: 6px; }
+  .bar { height: 12px; border-radius: 999px; background: #DCE6E1; overflow: hidden; border: 1px solid #C8D6D0; margin-bottom: 20px; }
+  .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #C97F1B, #E39A33); border-radius: 999px; transition: width .3s ease; }
+
+  .flip-scene { perspective: 1400px; height: 320px; }
+  .flip-card {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(.2,.7,.25,1);
+    cursor: pointer;
+  }
+  .flip-card:focus-visible { outline: 3px solid #C97F1B; outline-offset: 4px; border-radius: 14px; }
+  .flip-card.is-flipped { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 14px; display: flex; flex-direction: column;
+  }
+  .flip-front { background: #FFFFFF; box-shadow: 0 10px 30px rgba(18,59,54,0.14); border: 1px solid #E3E9E5; }
+  .flip-back { transform: rotateY(180deg); background: #123B36; box-shadow: 0 10px 30px rgba(18,59,54,0.25); }
+  @media (prefers-reduced-motion: reduce) { .flip-card { transition: none; } }
+
+  .card-strip {
+    border-radius: 14px 14px 0 0; padding: 10px 18px;
+    display: flex; justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em;
+  }
+  .strip-front { background: #16544D; color: #F4F8F6; }
+  .strip-back { background: #C97F1B; color: #2B1A05; }
+  .card-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px 24px; text-align: center; gap: 14px; }
+  .face-label { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 10px; }
+  .front .face-label { color: #8A9B94; }
+  .drug-name { font-family: 'Fraunces', serif; font-weight: 700; line-height: 1.1; }
+  .front-name { font-size: clamp(30px, 6vw, 46px); color: #123B36; }
+  .back-name { font-size: clamp(26px, 5.5vw, 40px); color: #F4F8F6; }
+  .back-label { color: #9BC0B7; margin-bottom: 8px; }
+  .class-pill {
+    background: rgba(201,127,27,0.16); border: 1px solid rgba(227,154,51,0.5);
+    border-radius: 999px; padding: 7px 16px; font-size: 14px; font-weight: 600; color: #F0C583;
+  }
+  .card-foot {
+    padding: 12px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-align: center;
+  }
+  .foot-front { border-top: 1.5px dashed #C8D6D0; color: #8A9B94; }
+  .foot-back { border-top: 1.5px dashed rgba(155,192,183,0.4); color: #9BC0B7; }
+
+  .empty-card { background: #FFFFFF; border: 1px solid #E3E9E5; border-radius: 14px; padding: 48px 24px; text-align: center; }
+  .empty-title { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; color: #123B36; margin-bottom: 8px; }
+  .empty-sub { font-size: 15px; color: #3E5A54; }
+
+  .mark-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .pill-btn {
+    border: none; border-radius: 999px; padding: 13px 22px;
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 15px; cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease;
+    flex: 1; min-width: 150px;
+  }
+  .pill-btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .pill-btn:focus-visible { outline: 3px solid #C97F1B; outline-offset: 2px; }
+  .pill-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-miss { background: #B3452F; color: #FDF2EE; }
+  .btn-know { background: #16544D; color: #F4F8F6; }
+
+  .secondary { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+
+  .footnote { margin-top: 28px; font-size: 12.5px; color: #5C736D; text-align: center; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">&#8478; Study deck &middot; Pharmacy Tech</div>
+      <h1>Top 200 Drugs Flip Cards</h1>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button class="chip on" id="modeB2G" type="button">Brand &rarr; Generic</button>
+    <button class="chip" id="modeG2B" type="button">Generic &rarr; Brand</button>
+    <select id="groupSelect" aria-label="Filter by drug category"></select>
+  </div>
+
+  <div class="progress-row">
+    <span id="posText">Card 0 of 0</span>
+    <span id="statText">0 known &middot; 0% studied</span>
+  </div>
+  <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+
+  <div id="cardArea"></div>
+
+  <div class="mark-row">
+    <button class="pill-btn btn-miss" id="btnMiss" type="button">&#10007; Still learning</button>
+    <button class="pill-btn btn-know" id="btnKnow" type="button">&#10003; Knew it</button>
+  </div>
+
+  <div class="secondary">
+    <button class="chip" id="btnSkip" type="button">Skip &rarr;</button>
+    <button class="chip" id="btnShuffle" type="button">Shuffle deck</button>
+    <button class="chip" id="btnReview" type="button">Review misses (0)</button>
+    <button class="chip" id="btnReset" type="button">Reset progress</button>
+  </div>
+
+  <p class="footnote">
+    For study purposes only &mdash; always verify drug information with official references like DailyMed.
+    Progress resets when you close the page.
+  </p>
+</div>
+
+<script>
+// ─── TOP 200 DRUGS DATA ── b = brand, g = generic, c = class ──
+const DRUGS = [
+  // Statins & lipids
+  { b: "Lipitor", g: "atorvastatin", c: "Statin" },
+  { b: "Crestor", g: "rosuvastatin", c: "Statin" },
+  { b: "Zocor", g: "simvastatin", c: "Statin" },
+  { b: "Pravachol", g: "pravastatin", c: "Statin" },
+  { b: "Zetia", g: "ezetimibe", c: "Cholesterol absorption inhibitor" },
+  { b: "Tricor", g: "fenofibrate", c: "Fibrate" },
+  { b: "Lopid", g: "gemfibrozil", c: "Fibrate" },
+  { b: "Lovaza", g: "omega-3-acid ethyl esters", c: "Lipid-regulating agent" },
+  // ACE inhibitors
+  { b: "Zestril / Prinivil", g: "lisinopril", c: "ACE inhibitor" },
+  { b: "Altace", g: "ramipril", c: "ACE inhibitor" },
+  { b: "Vasotec", g: "enalapril", c: "ACE inhibitor" },
+  { b: "Lotensin", g: "benazepril", c: "ACE inhibitor" },
+  { b: "Accupril", g: "quinapril", c: "ACE inhibitor" },
+  // ARBs
+  { b: "Cozaar", g: "losartan", c: "ARB" },
+  { b: "Diovan", g: "valsartan", c: "ARB" },
+  { b: "Benicar", g: "olmesartan", c: "ARB" },
+  { b: "Avapro", g: "irbesartan", c: "ARB" },
+  { b: "Micardis", g: "telmisartan", c: "ARB" },
+  { b: "Atacand", g: "candesartan", c: "ARB" },
+  // Beta blockers
+  { b: "Lopressor / Toprol-XL", g: "metoprolol", c: "Beta blocker" },
+  { b: "Tenormin", g: "atenolol", c: "Beta blocker" },
+  { b: "Coreg", g: "carvedilol", c: "Beta blocker" },
+  { b: "Inderal", g: "propranolol", c: "Beta blocker" },
+  { b: "Bystolic", g: "nebivolol", c: "Beta blocker" },
+  { b: "Zebeta", g: "bisoprolol", c: "Beta blocker" },
+  // CCBs
+  { b: "Norvasc", g: "amlodipine", c: "Calcium channel blocker" },
+  { b: "Cardizem", g: "diltiazem", c: "Calcium channel blocker" },
+  { b: "Calan", g: "verapamil", c: "Calcium channel blocker" },
+  { b: "Procardia", g: "nifedipine", c: "Calcium channel blocker" },
+  // Diuretics
+  { b: "Microzide", g: "hydrochlorothiazide", c: "Thiazide diuretic" },
+  { b: "Thalitone", g: "chlorthalidone", c: "Thiazide-like diuretic" },
+  { b: "Lasix", g: "furosemide", c: "Loop diuretic" },
+  { b: "Demadex", g: "torsemide", c: "Loop diuretic" },
+  { b: "Bumex", g: "bumetanide", c: "Loop diuretic" },
+  { b: "Aldactone", g: "spironolactone", c: "Potassium-sparing diuretic" },
+  { b: "Maxzide / Dyazide", g: "triamterene-HCTZ", c: "Combination diuretic" },
+  // Other cardiovascular
+  { b: "Catapres", g: "clonidine", c: "Alpha-2 agonist" },
+  { b: "Apresoline", g: "hydralazine", c: "Vasodilator" },
+  { b: "Imdur", g: "isosorbide mononitrate", c: "Nitrate" },
+  { b: "Nitrostat", g: "nitroglycerin", c: "Nitrate" },
+  { b: "Lanoxin", g: "digoxin", c: "Cardiac glycoside" },
+  { b: "Pacerone / Cordarone", g: "amiodarone", c: "Antiarrhythmic" },
+  { b: "Cardura", g: "doxazosin", c: "Alpha blocker" },
+  { b: "Minipress", g: "prazosin", c: "Alpha blocker" },
+  { b: "Hytrin", g: "terazosin", c: "Alpha blocker" },
+  // Anticoagulants & antiplatelets
+  { b: "Coumadin", g: "warfarin", c: "Anticoagulant (vitamin K antagonist)" },
+  { b: "Eliquis", g: "apixaban", c: "Anticoagulant (factor Xa inhibitor)" },
+  { b: "Xarelto", g: "rivaroxaban", c: "Anticoagulant (factor Xa inhibitor)" },
+  { b: "Pradaxa", g: "dabigatran", c: "Anticoagulant (direct thrombin inhibitor)" },
+  { b: "Lovenox", g: "enoxaparin", c: "Anticoagulant (LMWH)" },
+  { b: "Plavix", g: "clopidogrel", c: "Antiplatelet" },
+  { b: "Brilinta", g: "ticagrelor", c: "Antiplatelet" },
+  { b: "Effient", g: "prasugrel", c: "Antiplatelet" },
+  { b: "Bayer", g: "aspirin", c: "NSAID / antiplatelet" },
+  { b: "Pletal", g: "cilostazol", c: "Antiplatelet / vasodilator" },
+  // Diabetes
+  { b: "Glucophage", g: "metformin", c: "Biguanide" },
+  { b: "Glucotrol", g: "glipizide", c: "Sulfonylurea" },
+  { b: "Amaryl", g: "glimepiride", c: "Sulfonylurea" },
+  { b: "DiaBeta", g: "glyburide", c: "Sulfonylurea" },
+  { b: "Actos", g: "pioglitazone", c: "Thiazolidinedione (TZD)" },
+  { b: "Januvia", g: "sitagliptin", c: "DPP-4 inhibitor" },
+  { b: "Tradjenta", g: "linagliptin", c: "DPP-4 inhibitor" },
+  { b: "Jardiance", g: "empagliflozin", c: "SGLT2 inhibitor" },
+  { b: "Farxiga", g: "dapagliflozin", c: "SGLT2 inhibitor" },
+  { b: "Invokana", g: "canagliflozin", c: "SGLT2 inhibitor" },
+  { b: "Ozempic", g: "semaglutide", c: "GLP-1 receptor agonist" },
+  { b: "Trulicity", g: "dulaglutide", c: "GLP-1 receptor agonist" },
+  { b: "Victoza", g: "liraglutide", c: "GLP-1 receptor agonist" },
+  { b: "Mounjaro", g: "tirzepatide", c: "GIP/GLP-1 receptor agonist" },
+  { b: "Lantus", g: "insulin glargine", c: "Long-acting insulin" },
+  { b: "Levemir", g: "insulin detemir", c: "Long-acting insulin" },
+  { b: "Tresiba", g: "insulin degludec", c: "Long-acting insulin" },
+  { b: "NovoLog", g: "insulin aspart", c: "Rapid-acting insulin" },
+  { b: "Humalog", g: "insulin lispro", c: "Rapid-acting insulin" },
+  // Thyroid
+  { b: "Synthroid", g: "levothyroxine", c: "Thyroid hormone" },
+  { b: "Cytomel", g: "liothyronine", c: "Thyroid hormone" },
+  { b: "Tapazole", g: "methimazole", c: "Antithyroid agent" },
+  // GI
+  { b: "Prilosec", g: "omeprazole", c: "Proton pump inhibitor" },
+  { b: "Nexium", g: "esomeprazole", c: "Proton pump inhibitor" },
+  { b: "Protonix", g: "pantoprazole", c: "Proton pump inhibitor" },
+  { b: "Prevacid", g: "lansoprazole", c: "Proton pump inhibitor" },
+  { b: "Pepcid", g: "famotidine", c: "H2 blocker" },
+  { b: "Zofran", g: "ondansetron", c: "5-HT3 antagonist (antiemetic)" },
+  { b: "Phenergan", g: "promethazine", c: "Antiemetic / antihistamine" },
+  { b: "Reglan", g: "metoclopramide", c: "Prokinetic (antiemetic)" },
+  { b: "Carafate", g: "sucralfate", c: "GI protectant" },
+  { b: "Bentyl", g: "dicyclomine", c: "Antispasmodic" },
+  { b: "MiraLAX", g: "polyethylene glycol 3350", c: "Osmotic laxative" },
+  { b: "Colace", g: "docusate sodium", c: "Stool softener" },
+  { b: "Imodium", g: "loperamide", c: "Antidiarrheal" },
+  { b: "Lialda / Asacol", g: "mesalamine", c: "Aminosalicylate (IBD)" },
+  // Respiratory
+  { b: "ProAir / Ventolin", g: "albuterol", c: "SABA (bronchodilator)" },
+  { b: "Xopenex", g: "levalbuterol", c: "SABA (bronchodilator)" },
+  { b: "Symbicort", g: "budesonide-formoterol", c: "ICS/LABA combo" },
+  { b: "Advair", g: "fluticasone-salmeterol", c: "ICS/LABA combo" },
+  { b: "Breo Ellipta", g: "fluticasone-vilanterol", c: "ICS/LABA combo" },
+  { b: "Spiriva", g: "tiotropium", c: "LAMA (bronchodilator)" },
+  { b: "Combivent", g: "ipratropium-albuterol", c: "Combination bronchodilator" },
+  { b: "Atrovent", g: "ipratropium", c: "Anticholinergic bronchodilator" },
+  { b: "Singulair", g: "montelukast", c: "Leukotriene receptor antagonist" },
+  { b: "Pulmicort", g: "budesonide", c: "Inhaled corticosteroid" },
+  { b: "Flonase", g: "fluticasone (nasal)", c: "Nasal corticosteroid" },
+  { b: "Nasonex", g: "mometasone (nasal)", c: "Nasal corticosteroid" },
+  { b: "Tessalon Perles", g: "benzonatate", c: "Antitussive" },
+  { b: "Mucinex", g: "guaifenesin", c: "Expectorant" },
+  { b: "Sudafed", g: "pseudoephedrine", c: "Decongestant" },
+  // Antihistamines
+  { b: "Zyrtec", g: "cetirizine", c: "Antihistamine (2nd gen)" },
+  { b: "Claritin", g: "loratadine", c: "Antihistamine (2nd gen)" },
+  { b: "Allegra", g: "fexofenadine", c: "Antihistamine (2nd gen)" },
+  { b: "Benadryl", g: "diphenhydramine", c: "Antihistamine (1st gen)" },
+  { b: "Vistaril / Atarax", g: "hydroxyzine", c: "Antihistamine / anxiolytic" },
+  // Antibiotics
+  { b: "Amoxil", g: "amoxicillin", c: "Penicillin antibiotic" },
+  { b: "Augmentin", g: "amoxicillin-clavulanate", c: "Penicillin combo antibiotic" },
+  { b: "Keflex", g: "cephalexin", c: "Cephalosporin (1st gen)" },
+  { b: "Omnicef", g: "cefdinir", c: "Cephalosporin (3rd gen)" },
+  { b: "Rocephin", g: "ceftriaxone", c: "Cephalosporin (3rd gen)" },
+  { b: "Zithromax", g: "azithromycin", c: "Macrolide antibiotic" },
+  { b: "Biaxin", g: "clarithromycin", c: "Macrolide antibiotic" },
+  { b: "Cipro", g: "ciprofloxacin", c: "Fluoroquinolone" },
+  { b: "Levaquin", g: "levofloxacin", c: "Fluoroquinolone" },
+  { b: "Vibramycin", g: "doxycycline", c: "Tetracycline antibiotic" },
+  { b: "Minocin", g: "minocycline", c: "Tetracycline antibiotic" },
+  { b: "Bactrim", g: "sulfamethoxazole-trimethoprim", c: "Sulfonamide antibiotic" },
+  { b: "Cleocin", g: "clindamycin", c: "Lincosamide antibiotic" },
+  { b: "Flagyl", g: "metronidazole", c: "Nitroimidazole antibiotic" },
+  { b: "Macrobid", g: "nitrofurantoin", c: "Urinary anti-infective" },
+  { b: "Vancocin", g: "vancomycin", c: "Glycopeptide antibiotic" },
+  { b: "Bactroban", g: "mupirocin", c: "Topical antibiotic" },
+  // Antivirals & antifungals
+  { b: "Valtrex", g: "valacyclovir", c: "Antiviral" },
+  { b: "Zovirax", g: "acyclovir", c: "Antiviral" },
+  { b: "Tamiflu", g: "oseltamivir", c: "Antiviral (influenza)" },
+  { b: "Diflucan", g: "fluconazole", c: "Azole antifungal" },
+  { b: "Lamisil", g: "terbinafine", c: "Antifungal" },
+  { b: "Nystop", g: "nystatin", c: "Antifungal" },
+  // Pain & inflammation
+  { b: "Tylenol", g: "acetaminophen", c: "Analgesic / antipyretic" },
+  { b: "Motrin / Advil", g: "ibuprofen", c: "NSAID" },
+  { b: "Aleve / Naprosyn", g: "naproxen", c: "NSAID" },
+  { b: "Mobic", g: "meloxicam", c: "NSAID" },
+  { b: "Celebrex", g: "celecoxib", c: "COX-2 inhibitor (NSAID)" },
+  { b: "Voltaren", g: "diclofenac", c: "NSAID" },
+  { b: "Toradol", g: "ketorolac", c: "NSAID" },
+  { b: "Ultram", g: "tramadol", c: "Opioid analgesic (C-IV)" },
+  { b: "Norco / Vicodin", g: "hydrocodone-acetaminophen", c: "Opioid combo (C-II)" },
+  { b: "Percocet", g: "oxycodone-acetaminophen", c: "Opioid combo (C-II)" },
+  { b: "OxyContin", g: "oxycodone ER", c: "Opioid analgesic (C-II)" },
+  { b: "MS Contin", g: "morphine ER", c: "Opioid analgesic (C-II)" },
+  { b: "Dilaudid", g: "hydromorphone", c: "Opioid analgesic (C-II)" },
+  { b: "Duragesic", g: "fentanyl (patch)", c: "Opioid analgesic (C-II)" },
+  { b: "Dolophine", g: "methadone", c: "Opioid analgesic (C-II)" },
+  { b: "Suboxone", g: "buprenorphine-naloxone", c: "Opioid dependence (C-III)" },
+  { b: "Narcan", g: "naloxone", c: "Opioid antagonist" },
+  { b: "Lyrica", g: "pregabalin", c: "Nerve pain / anticonvulsant (C-V)" },
+  { b: "Neurontin", g: "gabapentin", c: "Nerve pain / anticonvulsant" },
+  // Muscle relaxants
+  { b: "Flexeril", g: "cyclobenzaprine", c: "Muscle relaxant" },
+  { b: "Robaxin", g: "methocarbamol", c: "Muscle relaxant" },
+  { b: "Zanaflex", g: "tizanidine", c: "Muscle relaxant" },
+  { b: "Lioresal", g: "baclofen", c: "Muscle relaxant" },
+  { b: "Soma", g: "carisoprodol", c: "Muscle relaxant (C-IV)" },
+  // Migraine & gout
+  { b: "Imitrex", g: "sumatriptan", c: "Triptan (migraine)" },
+  { b: "Maxalt", g: "rizatriptan", c: "Triptan (migraine)" },
+  { b: "Zyloprim", g: "allopurinol", c: "Xanthine oxidase inhibitor (gout)" },
+  { b: "Colcrys", g: "colchicine", c: "Anti-gout agent" },
+  { b: "Uloric", g: "febuxostat", c: "Xanthine oxidase inhibitor (gout)" },
+  // Antidepressants
+  { b: "Zoloft", g: "sertraline", c: "SSRI" },
+  { b: "Lexapro", g: "escitalopram", c: "SSRI" },
+  { b: "Prozac", g: "fluoxetine", c: "SSRI" },
+  { b: "Celexa", g: "citalopram", c: "SSRI" },
+  { b: "Paxil", g: "paroxetine", c: "SSRI" },
+  { b: "Cymbalta", g: "duloxetine", c: "SNRI" },
+  { b: "Effexor XR", g: "venlafaxine", c: "SNRI" },
+  { b: "Pristiq", g: "desvenlafaxine", c: "SNRI" },
+  { b: "Wellbutrin", g: "bupropion", c: "Atypical antidepressant (NDRI)" },
+  { b: "Remeron", g: "mirtazapine", c: "Atypical antidepressant" },
+  { b: "Desyrel", g: "trazodone", c: "Serotonin modulator" },
+  { b: "Elavil", g: "amitriptyline", c: "Tricyclic antidepressant" },
+  { b: "Pamelor", g: "nortriptyline", c: "Tricyclic antidepressant" },
+  // Anxiolytics & sleep
+  { b: "BuSpar", g: "buspirone", c: "Anxiolytic" },
+  { b: "Xanax", g: "alprazolam", c: "Benzodiazepine (C-IV)" },
+  { b: "Ativan", g: "lorazepam", c: "Benzodiazepine (C-IV)" },
+  { b: "Klonopin", g: "clonazepam", c: "Benzodiazepine (C-IV)" },
+  { b: "Valium", g: "diazepam", c: "Benzodiazepine (C-IV)" },
+  { b: "Restoril", g: "temazepam", c: "Benzodiazepine (C-IV)" },
+  { b: "Ambien", g: "zolpidem", c: "Sedative-hypnotic (C-IV)" },
+  { b: "Lunesta", g: "eszopiclone", c: "Sedative-hypnotic (C-IV)" },
+  { b: "Provigil", g: "modafinil", c: "Wakefulness agent (C-IV)" },
+  // Antipsychotics & mood
+  { b: "Seroquel", g: "quetiapine", c: "Atypical antipsychotic" },
+  { b: "Abilify", g: "aripiprazole", c: "Atypical antipsychotic" },
+  { b: "Risperdal", g: "risperidone", c: "Atypical antipsychotic" },
+  { b: "Zyprexa", g: "olanzapine", c: "Atypical antipsychotic" },
+  { b: "Latuda", g: "lurasidone", c: "Atypical antipsychotic" },
+  { b: "Haldol", g: "haloperidol", c: "Typical antipsychotic" },
+  { b: "Lithobid", g: "lithium", c: "Mood stabilizer" },
+  // Anticonvulsants
+  { b: "Lamictal", g: "lamotrigine", c: "Anticonvulsant / mood stabilizer" },
+  { b: "Depakote", g: "divalproex sodium", c: "Anticonvulsant / mood stabilizer" },
+  { b: "Tegretol", g: "carbamazepine", c: "Anticonvulsant" },
+  { b: "Topamax", g: "topiramate", c: "Anticonvulsant" },
+  { b: "Keppra", g: "levetiracetam", c: "Anticonvulsant" },
+  { b: "Dilantin", g: "phenytoin", c: "Anticonvulsant" },
+  // ADHD
+  { b: "Adderall", g: "amphetamine-dextroamphetamine", c: "Stimulant (C-II)" },
+  { b: "Ritalin / Concerta", g: "methylphenidate", c: "Stimulant (C-II)" },
+  { b: "Vyvanse", g: "lisdexamfetamine", c: "Stimulant (C-II)" },
+  { b: "Strattera", g: "atomoxetine", c: "Non-stimulant ADHD agent" },
+  { b: "Intuniv", g: "guanfacine", c: "Non-stimulant ADHD agent" },
+  // Neuro (dementia / Parkinson's)
+  { b: "Aricept", g: "donepezil", c: "Cholinesterase inhibitor" },
+  { b: "Namenda", g: "memantine", c: "NMDA receptor antagonist" },
+  { b: "Sinemet", g: "carbidopa-levodopa", c: "Antiparkinson agent" },
+  { b: "Requip", g: "ropinirole", c: "Dopamine agonist" },
+  { b: "Mirapex", g: "pramipexole", c: "Dopamine agonist" },
+  { b: "Cogentin", g: "benztropine", c: "Anticholinergic (antiparkinson)" },
+  // Hormones / urology
+  { b: "Premarin", g: "conjugated estrogens", c: "Estrogen" },
+  { b: "Estrace", g: "estradiol", c: "Estrogen" },
+  { b: "Provera", g: "medroxyprogesterone", c: "Progestin" },
+  { b: "Sprintec / Ortho Tri-Cyclen", g: "ethinyl estradiol-norgestimate", c: "Oral contraceptive" },
+  { b: "Yaz / Yasmin", g: "ethinyl estradiol-drospirenone", c: "Oral contraceptive" },
+  { b: "Plan B One-Step", g: "levonorgestrel", c: "Emergency contraceptive" },
+  { b: "AndroGel", g: "testosterone", c: "Androgen (C-III)" },
+  { b: "Viagra", g: "sildenafil", c: "PDE5 inhibitor" },
+  { b: "Cialis", g: "tadalafil", c: "PDE5 inhibitor" },
+  { b: "Flomax", g: "tamsulosin", c: "Alpha blocker (BPH)" },
+  { b: "Proscar / Propecia", g: "finasteride", c: "5-alpha reductase inhibitor" },
+  { b: "Avodart", g: "dutasteride", c: "5-alpha reductase inhibitor" },
+  { b: "Ditropan", g: "oxybutynin", c: "Anticholinergic (overactive bladder)" },
+  { b: "Detrol", g: "tolterodine", c: "Anticholinergic (overactive bladder)" },
+  { b: "Myrbetriq", g: "mirabegron", c: "Beta-3 agonist (overactive bladder)" },
+  // Bone / vitamins / minerals
+  { b: "Fosamax", g: "alendronate", c: "Bisphosphonate" },
+  { b: "Actonel", g: "risedronate", c: "Bisphosphonate" },
+  { b: "Boniva", g: "ibandronate", c: "Bisphosphonate" },
+  { b: "Evista", g: "raloxifene", c: "SERM (osteoporosis)" },
+  { b: "Rocaltrol", g: "calcitriol", c: "Vitamin D analog" },
+  { b: "Drisdol", g: "ergocalciferol", c: "Vitamin D2" },
+  { b: "Klor-Con", g: "potassium chloride", c: "Electrolyte supplement" },
+  { b: "Feosol", g: "ferrous sulfate", c: "Iron supplement" },
+  // Corticosteroids
+  { b: "Deltasone", g: "prednisone", c: "Corticosteroid" },
+  { b: "Medrol", g: "methylprednisolone", c: "Corticosteroid" },
+  { b: "Orapred", g: "prednisolone", c: "Corticosteroid" },
+  { b: "Decadron", g: "dexamethasone", c: "Corticosteroid" },
+  { b: "Cortef", g: "hydrocortisone", c: "Corticosteroid" },
+  { b: "Kenalog", g: "triamcinolone", c: "Corticosteroid" },
+  // Immune / rheumatology
+  { b: "Plaquenil", g: "hydroxychloroquine", c: "DMARD" },
+  { b: "Trexall", g: "methotrexate", c: "DMARD / antimetabolite" },
+  { b: "Humira", g: "adalimumab", c: "Biologic (TNF inhibitor)" },
+  { b: "Enbrel", g: "etanercept", c: "Biologic (TNF inhibitor)" },
+  // Eye
+  { b: "Xalatan", g: "latanoprost", c: "Prostaglandin analog (glaucoma)" },
+  { b: "Timoptic", g: "timolol (ophthalmic)", c: "Beta blocker (glaucoma)" },
+  { b: "Restasis", g: "cyclosporine (ophthalmic)", c: "Immunomodulator (dry eye)" },
+  { b: "Pataday", g: "olopatadine", c: "Ophthalmic antihistamine" },
+  // Smoking cessation
+  { b: "Chantix", g: "varenicline", c: "Smoking cessation aid" },
+  { b: "NicoDerm CQ", g: "nicotine (patch)", c: "Smoking cessation aid" },
+];
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// broad grouping for the filter
+function groupOf(c) {
+  const s = c.toLowerCase();
+  if (/(statin|fibrate|cholesterol|lipid|ace inhibitor|arb|beta blocker|calcium channel|diuretic|nitrate|glycoside|antiarrhythmic|alpha blocker|alpha-2|vasodilator|anticoagulant|antiplatelet)/.test(s)) return "Cardiovascular";
+  if (/(biguanide|sulfonylurea|tzd|dpp-4|sglt2|glp-1|insulin|thiazolidinedione)/.test(s)) return "Diabetes";
+  if (/(ssri|snri|antidepressant|serotonin modulator|tricyclic|benzodiazepine|anxiolytic|sedative|antipsychotic|mood stabilizer|stimulant|adhd|wakefulness)/.test(s)) return "Mental health & sleep";
+  if (/(anticonvulsant|cholinesterase|nmda|antiparkinson|dopamine agonist|triptan|nerve pain|muscle relaxant|anticholinergic \(antiparkinson\))/.test(s)) return "Neuro & pain adjuncts";
+  if (/(nsaid|opioid|analgesic|cox-2|anti-gout|xanthine)/.test(s)) return "Pain & gout";
+  if (/(penicillin|cephalosporin|macrolide|fluoroquinolone|tetracycline|sulfonamide|lincosamide|nitroimidazole|anti-infective|glycopeptide|antiviral|antifungal|topical antibiotic)/.test(s)) return "Anti-infectives";
+  if (/(saba|laba|lama|bronchodilator|leukotriene|corticosteroid|antihistamine|antitussive|expectorant|decongestant|nasal)/.test(s)) return "Respiratory & allergy";
+  if (/(proton pump|h2 blocker|antiemetic|laxative|stool|antidiarrheal|antispasmodic|protectant|prokinetic|aminosalicylate|5-ht3)/.test(s)) return "GI";
+  if (/(estrogen|progestin|contraceptive|androgen|pde5|bph|reductase|bladder|beta-3|thyroid|antithyroid)/.test(s)) return "Hormones & urology";
+  return "Other essentials";
+}
+
+const GROUPS = ["All drugs", ...Array.from(new Set(DRUGS.map(d => groupOf(d.c)))).sort()];
+
+// ─── STATE ───
+let mode = "b2g";            // b2g = Brand → Generic, g2b = Generic → Brand
+let group = "All drugs";
+let deck = shuffleArray(DRUGS.map((_, i) => i));
+let pos = 0;
+let flipped = false;
+let known = new Set();
+let missed = new Set();
+let reviewMode = false;
+
+// ─── DOM ───
+const $ = (id) => document.getElementById(id);
+const groupSelect = $("groupSelect");
+GROUPS.forEach(g => {
+  const o = document.createElement("option");
+  o.textContent = g;
+  groupSelect.appendChild(o);
+});
+
+function activeDeck() {
+  let d = deck.filter(i => group === "All drugs" || groupOf(DRUGS[i].c) === group);
+  if (reviewMode) d = d.filter(i => missed.has(i));
+  return d;
+}
+
+function esc(t) {
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function render() {
+  const ad = activeDeck();
+  const total = ad.length;
+  const safePos = total === 0 ? 0 : Math.min(pos, total - 1);
+  const cardIdx = total > 0 ? ad[safePos] : null;
+  const card = cardIdx !== null ? DRUGS[cardIdx] : null;
+
+  // mode chips
+  $("modeB2G").classList.toggle("on", mode === "b2g");
+  $("modeG2B").classList.toggle("on", mode === "g2b");
+
+  // progress
+  const studied = ad.filter(i => known.has(i) || missed.has(i)).length;
+  const knownIn = ad.filter(i => known.has(i)).length;
+  const pct = total > 0 ? Math.round((studied / total) * 100) : 0;
+  $("posText").textContent = `Card ${total === 0 ? 0 : safePos + 1} of ${total}${reviewMode ? " · reviewing misses" : ""}`;
+  $("statText").textContent = `${knownIn} known · ${pct}% studied`;
+  $("barFill").style.width = pct + "%";
+
+  // card
+  const area = $("cardArea");
+  if (card) {
+    const front = mode === "b2g" ? card.b : card.g;
+    const back = mode === "b2g" ? card.g : card.b;
+    const frontLabel = mode === "b2g" ? "Brand name" : "Generic name";
+    const backLabel = mode === "b2g" ? "Generic name" : "Brand name";
+    const rx = "Rx #" + String(cardIdx + 1).padStart(7, "0");
+    area.innerHTML = `
+      <div class="flip-scene">
+        <div class="flip-card${flipped ? " is-flipped" : ""}" id="flipCard" role="button" tabindex="0"
+             aria-label="${flipped ? "Card back. Press to flip to front." : "Card front. Press to reveal answer."}">
+          <div class="flip-face flip-front front">
+            <div class="card-strip strip-front"><span>YOUR PHARMACY · 555-0142</span><span>${rx}</span></div>
+            <div class="card-body">
+              <div>
+                <div class="face-label">${esc(frontLabel)}</div>
+                <div class="drug-name front-name">${esc(front)}</div>
+              </div>
+            </div>
+            <div class="card-foot foot-front">TAP TO FLIP · REVEAL ${esc(backLabel.toUpperCase())} + DRUG CLASS</div>
+          </div>
+          <div class="flip-face flip-back">
+            <div class="card-strip strip-back"><span>ANSWER</span><span>${rx}</span></div>
+            <div class="card-body">
+              <div>
+                <div class="face-label back-label">${esc(backLabel)}</div>
+                <div class="drug-name back-name">${esc(back)}</div>
+              </div>
+              <div class="class-pill">${esc(card.c)}</div>
+            </div>
+            <div class="card-foot foot-back">DID YOU KNOW IT? MARK BELOW</div>
+          </div>
+        </div>
+      </div>`;
+    const fc = $("flipCard");
+    fc.addEventListener("click", toggleFlip);
+    fc.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleFlip(); }
+    });
+  } else {
+    area.innerHTML = `
+      <div class="empty-card">
+        <div class="empty-title">${reviewMode ? "No missed cards here — nice work!" : "No cards in this category"}</div>
+        <div class="empty-sub">${reviewMode ? "Turn off review mode or pick another category to keep studying." : "Pick another category to keep studying."}</div>
+      </div>`;
+  }
+
+  // buttons
+  $("btnMiss").disabled = !card;
+  $("btnKnow").disabled = !card;
+  $("btnSkip").disabled = !card;
+  $("btnReview").textContent = `Review misses (${missed.size})`;
+  $("btnReview").classList.toggle("on", reviewMode);
+  $("btnReview").disabled = missed.size === 0 && !reviewMode;
+}
+
+function toggleFlip() { flipped = !flipped; render(); }
+
+function advance() {
+  const total = activeDeck().length;
+  flipped = false;
+  pos = (pos + 1 < total) ? pos + 1 : 0;
+  render();
+}
+
+function mark(knew) {
+  const ad = activeDeck();
+  if (ad.length === 0) return;
+  const cardIdx = ad[Math.min(pos, ad.length - 1)];
+  if (knew) { known.add(cardIdx); missed.delete(cardIdx); }
+  else { missed.add(cardIdx); known.delete(cardIdx); }
+  // if reviewing misses and we just marked one known, the deck shrank — clamp pos
+  const newTotal = activeDeck().length;
+  flipped = false;
+  if (newTotal === 0) { pos = 0; }
+  else { pos = (pos + (knew && reviewMode ? 0 : 1)) % newTotal; if (pos >= newTotal) pos = 0; }
+  render();
+}
+
+// ─── EVENTS ───
+$("modeB2G").addEventListener("click", () => { mode = "b2g"; flipped = false; render(); });
+$("modeG2B").addEventListener("click", () => { mode = "g2b"; flipped = false; render(); });
+groupSelect.addEventListener("change", (e) => { group = e.target.value; pos = 0; flipped = false; render(); });
+$("btnMiss").addEventListener("click", () => mark(false));
+$("btnKnow").addEventListener("click", () => mark(true));
+$("btnSkip").addEventListener("click", advance);
+$("btnShuffle").addEventListener("click", () => { deck = shuffleArray(DRUGS.map((_, i) => i)); pos = 0; flipped = false; render(); });
+$("btnReview").addEventListener("click", () => { reviewMode = !reviewMode; pos = 0; flipped = false; render(); });
+$("btnReset").addEventListener("click", () => { known = new Set(); missed = new Set(); reviewMode = false; pos = 0; flipped = false; render(); });
+
+render();
+</script>
+</body>
+</html>
